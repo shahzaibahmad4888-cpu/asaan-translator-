@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b35">
+<title>آسان ترجمہ | English ↔ اردو</title>
+<style>
+:root{--green:#123b35;--mint:#dff4e9;--ink:#172b28;--muted:#667873;--paper:#f5f8f6;--line:#dce7e1;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(140deg,#edf7f1,#f8faf9 55%,#e8f2ee);font-family:Arial,"Noto Nastaliq Urdu","Noto Sans Arabic",sans-serif;color:var(--ink);min-height:100vh}
+header{background:var(--green);color:white;padding:22px 20px}
+.wrap{max-width:960px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:45px;height:45px;border-radius:14px;background:#dff4e9;color:var(--green);display:grid;place-items:center;font-size:24px;font-weight:bold}
+h1{font-size:22px;margin:0 0 5px}
+.tag{font-size:13px;color:#c9e2d8}
+.pill{border:1px solid #6c9588;border-radius:30px;padding:8px 12px;font-size:12px;color:#e4f3ed}
+main{padding:34px 18px 50px}
+.intro{text-align:center;margin:0 auto 25px}
+.intro h2{font-size:27px;margin:0 0 8px}
+.intro p{margin:0;color:var(--muted);line-height:1.8}
+.translator{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 16px 45px #183b3010}
+.langbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.lang{flex:1;background:#f3f8f5;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-weight:bold;color:var(--green);font-size:15px}
+.swap{width:46px;height:46px;border:0;border-radius:50%;background:var(--mint);color:var(--green);font-size:22px;cursor:pointer}
+.swap:hover{background:#c8ead8}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.panel-head{padding:12px 15px;background:#f8fbf9;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+textarea{width:100%;height:210px;border:0;resize:vertical;padding:17px;font:17px/1.8 Arial,"Noto Sans Arabic",sans-serif;color:var(--ink);outline:none;background:transparent}
+textarea::placeholder{color:#a0ada7}
+.output{min-height:210px;padding:17px;font-size:18px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.output.empty{color:#a0ada7;font-size:15px}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:13px 25px;font-size:16px;font-weight:bold;cursor:pointer}
+.primary:disabled{opacity:.55;cursor:wait}
+.secondary{background:#f1f7f3;border:1px solid var(--line);color:var(--green);border-radius:10px;padding:10px 14px;cursor:pointer}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.status{font-size:13px;color:var(--muted);min-height:22px;margin-top:12px}
+.note{margin:17px 3px 0;color:var(--muted);font-size:12px;line-height:1.8}
+.examples{margin:22px auto 0;max-width:960px}
+.examples h3{font-size:17px;margin:0 0 12px}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;color:var(--green);padding:9px 13px;border-radius:30px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 15px 25px}
+@media(max-width:680px){.panels{grid-template-columns:1fr}.panel textarea,.output{height:160px;min-height:160px}.intro h2{font-size:23px}.translator{padding:14px}.top{align-items:flex-start}.pill{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <div class="brand"><div class="logo">تر</div><div><h1>آسان ترجمہ</h1><div class="tag">English ↔ اردو Translator</div></div></div>
+ <div class="pill">سادہ، تیز اور آسان</div>
+</div></header>
+<main class="wrap">
+ <section class="intro"><h2>اپنی زبان میں ترجمہ کریں</h2><p>انگریزی سے اردو یا اردو سے انگریزی — متن لکھیں اور ترجمہ حاصل کریں۔</p></section>
+ <section class="translator">
+  <div class="langbar">
+   <div class="lang" id="fromLang">English</div>
+   <button class="swap" id="swapBtn" title="زبانیں تبدیل کریں" aria-label="زبانیں تبدیل کریں">⇄</button>
+   <div class="lang" id="toLang">اردو</div>
+  </div>
+  <div class="panels">
+   <div class="panel">
+    <div class="panel-head"><span>متن یہاں لکھیں</span><span id="count">0 / 500</span></div>
+    <textarea id="source" maxlength="500" dir="auto" placeholder="Type or paste text here..."></textarea>
+   </div>
+   <div class="panel">
+    <div class="panel-head"><span>ترجمہ</span><span id="resultLang">اردو</span></div>
+    <div class="output empty" id="result" dir="auto">آپ کا ترجمہ یہاں ظاہر ہوگا۔</div>
+   </div>
+  </div>
+  <div class="actions">
+   <button class="primary" id="translateBtn">ترجمہ کریں</button>
+   <div class="tools">
+    <button class="secondary" id="copyBtn">ترجمہ کاپی کریں</button>
+    <button class="secondary" id="clearBtn">صاف کریں</button>
+   </div>
+  </div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <p class="note">نوٹ: ترجمہ حاصل کرنے کے لیے انٹرنیٹ ضروری ہے۔ ترجمہ ایک مفت بیرونی ترجمہ سروس کے ذریعے کیا جاتا ہے؛ حساس یا نجی معلومات یہاں درج نہ کریں۔ خودکار ترجمہ میں کبھی کبھار غلطی ہو سکتی ہے، اس لیے اہم تحریر ضرور چیک کریں۔</p>
+ </section>
+ <section class="examples"><h3>آزمائشی جملے</h3><div class="chips">
+  <button class="chip" data-text="How are you today?">How are you today?</button>
+  <button class="chip" data-text="Education is the key to success.">Education is the key to success.</button>
+  <button class="chip" data-text="آپ کیسے ہیں؟">آپ کیسے ہیں؟</button>
+  <button class="chip" data-text="مجھے انگریزی سیکھنی ہے۔">مجھے انگریزی سیکھنی ہے۔</button>
+ </div></section>
+</main>
+<footer>آسان ترجمہ — English اور اردو کے درمیان ترجمہ</footer>
+<script>
+const $ = id => document.getElementById(id);
+let direction = "en-ur";
+const source = $("source"), result = $("result"), statusBox = $("status");
+function updateDirection(){
+ const enToUr = direction === "en-ur";
+ $("fromLang").textContent = enToUr ? "English" : "اردو";
+ $("toLang").textContent = enToUr ? "اردو" : "English";
+ $("resultLang").textContent = enToUr ? "اردو" : "English";
+ source.placeholder = enToUr ? "Type or paste English text here..." : "یہاں اردو متن لکھیں یا پیسٹ کریں...";
+ source.dir = enToUr ? "ltr" : "rtl";
+ result.dir = enToUr ? "rtl" : "ltr";
+ result.textContent = "آپ کا ترجمہ یہاں ظاہر ہوگا۔";
+ result.classList.add("empty");
+ statusBox.textContent = "";
+}
+$("swapBtn").addEventListener("click",()=>{
+ direction = direction === "en-ur" ? "ur-en" : "en-ur";
+ const old = source.value; source.value = result.classList.contains("empty") ? "" : result.textContent;
+ updateDirection();
+ if (!source.value && old) source.value = old;
+ $("count").textContent = source.value.length + " / 500";
+});
+source.addEventListener("input",()=>{$("count").textContent=source.value.length+" / 500";});
+$("translateBtn").addEventListener("click",async()=>{
+ const text = source.value.trim();
+ if(!text){statusBox.textContent="پہلے ترجمے کے لیے کوئی متن لکھیں۔";return;}
+ const btn=$("translateBtn"); btn.disabled=true; btn.textContent="ترجمہ ہو رہا ہے...";
+ statusBox.textContent="براہِ کرم انتظار کریں...";
+ try{
+  const pair=direction==="en-ur"?"en|ur":"ur|en";
+  const url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+pair;
+  const response=await fetch(url);
+  if(!response.ok) throw new Error("network");
+  const data=await response.json();
+  const translated=data && data.responseData && data.responseData.translatedText;
+  if(!translated) throw new Error("empty");
+  result.textContent=translated;
+  result.classList.remove("empty");
+  result.dir=direction==="en-ur"?"rtl":"ltr";
+  statusBox.textContent="ترجمہ مکمل ہوگیا۔";
+ }catch(e){
+  statusBox.textContent="معذرت، ابھی ترجمہ سروس دستیاب نہیں۔ اپنا انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔";
+ }finally{btn.disabled=false;btn.textContent="ترجمہ کریں";}
+});
+$("copyBtn").addEventListener("click",async()=>{
+ if(result.classList.contains("empty")){statusBox.textContent="کاپی کرنے کے لیے پہلے ترجمہ کریں۔";return;}
+ try{await navigator.clipboard.writeText(result.textContent);statusBox.textContent="ترجمہ کاپی ہوگیا۔";}
+ catch(e){statusBox.textContent="کاپی نہیں ہو سکا؛ ترجمہ منتخب کرکے کاپی کریں۔";}
+});
+$("clearBtn").addEventListener("click",()=>{source.value="";result.textContent="آپ کا ترجمہ یہاں ظاہر ہوگا۔";result.classList.add("empty");$("count").textContent="0 / 500";statusBox.textContent="";});
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{source.value=b.dataset.text;$("count").textContent=source.value.length+" / 500";source.dir=/[\u0600-\u06FF]/.test(source.value)?"rtl":"ltr";}));
+updateDirection();
+</script>
+</body>
+</html>
